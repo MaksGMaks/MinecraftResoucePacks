@@ -11,12 +11,13 @@ ASSET="build/pack.zip"
 REPO="MaksGMaks/MinecraftResoucePacks"
 TAG="pack"
 
-chmod -R u+rwX build/merged_pack
+[[ -d "$OUT" ]] && chmod -R u+rwX "$OUT"
 rm -rf "$OUT" "$ASSET"
 mkdir -p "$OUT"
 
 for p in "${PACKS[@]}"; do
   unzip -oq "$p" -d "$OUT"
+  chmod -R u+rwX "$OUT"
 done
 cp "$BASE_META" "$OUT/pack.mcmeta"
 
